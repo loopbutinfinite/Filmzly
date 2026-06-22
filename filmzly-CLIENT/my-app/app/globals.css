@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+  Filmzly — repertory-cinema theme.
+  Warm near-black "theatre" palette with an amber marquee accent and oxblood secondary.
+*/
+@theme {
+  --color-ink: #14110f;        /* page background — warm near-black */
+  --color-velvet: #1f1916;     /* raised surfaces / cards */
+  --color-velvet-2: #2a221d;   /* hover / borders */
+  --color-oxblood: #7a2226;    /* secondary accent — theatre red */
+  --color-oxblood-bright: #9c2d31;
+  --color-marquee: #e8b04b;    /* signature accent — marquee amber */
+  --color-marquee-soft: #f0c674;
+  --color-bone: #ede6d8;       /* primary text — warm off-white */
+  --color-ash: #a99e8e;        /* secondary text */
+  --color-ash-dim: #6f655a;    /* tertiary / captions */
+
+  --font-display: var(--font-oswald);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  /* faint film-grain vignette so the dark never reads as flat black */
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(122, 34, 38, 0.18) 0%, transparent 55%),
+    radial-gradient(90% 60% at 100% 0%, rgba(232, 176, 75, 0.06) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Marquee display lettering used for the brand and section titles. */
+.marquee-text {
+  font-family: var(--font-display), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+/* Signature: a row of amber "bulbs" that frames marquee headers. */
+.bulb-row {
+  background-image: radial-gradient(circle, var(--color-marquee-soft) 0 2px, transparent 2.5px);
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+::selection {
+  background: var(--color-marquee);
+  color: var(--color-ink);
+}
+
+/* Accessible focus ring in the brand amber. */
+:focus-visible {
+  outline: 2px solid var(--color-marquee);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
